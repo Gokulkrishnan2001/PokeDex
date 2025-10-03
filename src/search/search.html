@@ -1,0 +1,44 @@
+<div class="wrapper">
+    <div class="pokedex">
+        <h1 class="title">Pokédex</h1>
+
+        <div class="display">
+            <ng-container *ngIf="img; else placeholder">
+                <img [src]="img" alt="pokemon" class="pokemon-img" />
+            </ng-container>
+            <ng-template #placeholder>
+                <p class="placeholder">Search for a Pokémon…</p>
+            </ng-template>
+        </div>
+
+        <div class="audio-panel" *ngIf="sound">
+            <p class="label">Pokémon Cry</p>
+
+            <audio #cry [src]="sound" (loadedmetadata)="onLoadedMetadata()" (timeupdate)="onTimeUpdate()"
+                (ended)="isPlaying=false"></audio>
+
+            <div class="cassette" [class.playing]="isPlaying">
+                <button class="btn-play" (click)="togglePlay()">
+                    {{ isPlaying ? '■' : '►' }}
+                </button>
+
+                <div class="vu">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="track">
+                    <input type="range" min="0" [max]="duration" step="0.01" [value]="currentTime"
+                        (input)="seek($event)" />
+                    <div class="time">
+                        {{ formatTime(currentTime) }} / {{ formatTime(duration) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #f="ngForm" class="search-form">
+            <input type="text" name="pokemonName" [(ngModel)]="pokemonName" required placeholder="charizard" />
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+    </div>
+</div>
